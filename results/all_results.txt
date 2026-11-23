@@ -1,0 +1,240 @@
+Dataset: 3000 scenarios
+
+RUN SUMMARY
+  train_nn        OK                          8 s
+  train_pinn      OK                         15 s
+  train_pinn_v2   OK                         22 s
+  train_scarce    OK                         45 s
+  train_pareto    OK                         79 s
+  train_gap       OK                         53 s
+  train_dc        OK                         29 s
+  nonconvex_demo  OK                         22 s
+  feas_check      OK                         12 s
+  feas_check2     OK                          9 s
+  socp_relax      OK                         33 s
+  train_auglag    OK                         59 s
+  timing          OK                         42 s
+
+
+======================================================================
+train_nn  [OK]
+======================================================================
+epoch 0  train loss 1.0030
+epoch 50  train loss 0.0677
+epoch 100  train loss 0.0348
+epoch 150  train loss 0.0229
+epoch 200  train loss 0.0144
+epoch 250  train loss 0.0094
+
+--- Accuracy (test set) ---
+Generator MAE (MW): 0.18740477
+Voltage MAE (pu):   5.430958e-05
+
+[NN prediction]
+  Strict violation  -> pg: 47.7%  vm: 58.0%
+  Beyond tolerance  -> pg(>0.5 MW): 2.7%  vm(>0.001 pu): 0.0%
+  Max violation     -> pg: 3.8471 MW   vm: 0.000008 pu
+
+[Asli OPF (ground truth)]
+  Strict violation  -> pg: 0.0%  vm: 0.0%
+  Beyond tolerance  -> pg(>0.5 MW): 0.0%  vm(>0.001 pu): 0.0%
+  Max violation     -> pg: 0.0000 MW   vm: 0.000000 pu
+
+======================================================================
+train_pinn  [OK]
+======================================================================
+--- pg (generator) results, test set ---
+NN, lambda=0           MAE 0.1393 MW | >0.5MW:  1.8% | max viol 1.4050 MW
+NN, lambda=1           MAE 0.1464 MW | >0.5MW:  0.7% | max viol 0.7961 MW
+NN, lambda=10          MAE 0.1631 MW | >0.5MW:  0.5% | max viol 0.8932 MW
+NN, lambda=100         MAE 0.1990 MW | >0.5MW:  0.2% | max viol 0.5204 MW
+NN, lambda=1000        MAE 0.2262 MW | >0.5MW:  0.2% | max viol 1.0043 MW
+NN + clipping          MAE 0.1324 MW | >0.5MW:  0.0% | max viol 0.0000 MW
+
+======================================================================
+train_pinn_v2  [OK]
+======================================================================
+[Sanity] Ground truth max P residual: 0.00032 MW | max Q residual: 0.00077 MVAr
+         (agar ye 0.1 se bada hai toh Ybus/mapping me galti hai, aage mat badho)
+
+--- Test set results (MW units) ---
+NN (lam=0)                 MAE 0.154 | pg>0.5MW  1.8% maxviol 2.14 | P-resid mean 0.172 max 1.74 MW | Q-resid mean 0.072
+NN + clipping              MAE 0.145 | pg>0.5MW  0.0% maxviol 0.00 | P-resid mean 0.173 max 1.81 MW | Q-resid mean 0.072
+PINN pb=10, lim=100        MAE 0.191 | pg>0.5MW  0.3% maxviol 1.05 | P-resid mean 0.177 max 1.93 MW | Q-resid mean 0.075
+PINN pb=100, lim=100       MAE 0.247 | pg>0.5MW  0.0% maxviol 0.03 | P-resid mean 0.176 max 2.68 MW | Q-resid mean 0.069
+PINN pb=1000, lim=100      MAE 0.169 | pg>0.5MW  0.2% maxviol 1.02 | P-resid mean 0.121 max 1.48 MW | Q-resid mean 0.053
+PINN pb=10000, lim=100     MAE 0.268 | pg>0.5MW  0.5% maxviol 1.08 | P-resid mean 0.107 max 1.27 MW | Q-resid mean 0.047
+
+======================================================================
+train_scarce  [OK]
+======================================================================
+[Sanity] Ground truth max P residual: 0.00032 MW | max Q residual: 0.00077 MVAr
+         (agar ye 0.1 se bada hai toh Ybus/mapping me galti hai, aage mat badho)
+
+
+=== train size 50 (3 seeds, mean ± std) ===
+NN           MAE 0.511±0.048 | maxviol 4.42 | P-resid 0.520±0.015
+PINN pb=1    MAE 0.585±0.034 | maxviol 3.51 | P-resid 0.510±0.022
+PINN pb=10   MAE 0.804±0.019 | maxviol 2.64 | P-resid 0.506±0.024
+NN+clip      MAE 0.493±0.045 | maxviol 0.00 | P-resid 0.523±0.016
+
+=== train size 200 (3 seeds, mean ± std) ===
+NN           MAE 0.282±0.022 | maxviol 3.84 | P-resid 0.284±0.021
+PINN pb=1    MAE 0.319±0.016 | maxviol 2.80 | P-resid 0.218±0.008
+PINN pb=10   MAE 0.783±0.034 | maxviol 2.54 | P-resid 0.214±0.007
+NN+clip      MAE 0.263±0.024 | maxviol 0.00 | P-resid 0.287±0.020
+
+=== train size 2400 (3 seeds, mean ± std) ===
+NN           MAE 0.156±0.004 | maxviol 2.07 | P-resid 0.176±0.005
+PINN pb=1    MAE 0.246±0.017 | maxviol 1.01 | P-resid 0.110±0.007
+PINN pb=10   MAE 0.809±0.043 | maxviol 0.92 | P-resid 0.103±0.006
+NN+clip      MAE 0.147±0.003 | maxviol 0.00 | P-resid 0.177±0.005
+
+======================================================================
+train_pareto  [OK]
+======================================================================
+[Sanity] Ground truth max P residual: 0.00032 MW | max Q residual: 0.00077 MVAr
+         (agar ye 0.1 se bada hai toh Ybus/mapping me galti hai, aage mat badho)
+
+n=200   pb=0     MAE 0.282 | maxviol 3.84 | P-resid 0.284
+n=200   pb=0.01  MAE 0.294 | maxviol 2.33 | P-resid 0.257
+n=200   pb=0.03  MAE 0.300 | maxviol 2.12 | P-resid 0.249
+n=200   pb=0.1   MAE 0.289 | maxviol 2.62 | P-resid 0.232
+n=200   pb=0.3   MAE 0.295 | maxviol 2.48 | P-resid 0.223
+n=200   pb=1     MAE 0.319 | maxviol 2.80 | P-resid 0.218
+n=2400  pb=0     MAE 0.156 | maxviol 2.07 | P-resid 0.176
+n=2400  pb=0.01  MAE 0.184 | maxviol 0.47 | P-resid 0.151
+n=2400  pb=0.03  MAE 0.182 | maxviol 0.77 | P-resid 0.131
+n=2400  pb=0.1   MAE 0.176 | maxviol 1.04 | P-resid 0.115
+n=2400  pb=0.3   MAE 0.205 | maxviol 0.99 | P-resid 0.122
+n=2400  pb=1     MAE 0.246 | maxviol 1.01 | P-resid 0.110
+Saved results/pareto.png
+
+======================================================================
+train_gap  [OK]
+======================================================================
+[Sanity] Ground truth max P residual: 0.00032 MW | max Q residual: 0.00077 MVAr
+         (agar ye 0.1 se bada hai toh Ybus/mapping me galti hai, aage mat badho)
+
+[Cost sanity] max |my cost - solver cost| = 0.0007
+              (0.1 se bada ho toh cost function me galti hai, aage mat badho)
+
+=== train size 200 (3 seeds, mean) ===
+pb=0       signed gap +0.060% | |gap| 0.427% | MAE 0.282 MW
+pb=0.03    signed gap +0.152% | |gap| 0.467% | MAE 0.300 MW
+pb=0.1     signed gap +0.100% | |gap| 0.445% | MAE 0.289 MW
+pb=1       signed gap +0.137% | |gap| 0.459% | MAE 0.319 MW
+NN+clip    signed gap +0.102% | |gap| 0.449% | MAE 0.263 MW
+
+=== train size 2400 (3 seeds, mean) ===
+pb=0       signed gap -0.004% | |gap| 0.220% | MAE 0.156 MW
+pb=0.03    signed gap -0.006% | |gap| 0.256% | MAE 0.182 MW
+pb=0.1     signed gap +0.022% | |gap| 0.247% | MAE 0.176 MW
+pb=1       signed gap +0.095% | |gap| 0.274% | MAE 0.246 MW
+NN+clip    signed gap +0.017% | |gap| 0.233% | MAE 0.147 MW
+
+
+======================================================================
+train_dc  [OK]
+======================================================================
+[Sanity] Ground truth max P residual: 0.00032 MW | max Q residual: 0.00077 MVAr
+         (agar ye 0.1 se bada hai toh Ybus/mapping me galti hai, aage mat badho)
+
+[Cost sanity] max |my cost - solver cost| = 0.0007
+              (0.1 se bada ho toh cost function me galti hai, aage mat badho)
+
+DC-OPF: 600/600 scenarios solved
+signed gap -5.379% | |gap| 5.379% | pg MAE 9.629 MW
+
+======================================================================
+nonconvex_demo  [OK]
+======================================================================
+load x          flat          pf   warm(from x0.8)
+1.0         8081.527    8081.527          8081.527
+1.3        11237.191   11237.190         11237.187
+1.6        14439.668   14439.668         14439.667
+1.9        17883.398   17883.399         17883.398
+2.2             FAIL        FAIL              FAIL
+2.5             FAIL        FAIL              FAIL
+
+======================================================================
+feas_check  [OK]
+======================================================================
+Total max generation: 772.4 MW | base load: 259.0 MW | capacity / load = 2.98x
+OPF fail hone ka threshold ~ 1.953x  (load = 505.8 MW)
+
+======================================================================
+feas_check2  [OK]
+======================================================================
+Baseline          : FAIL
+Line limits hata  : FAIL
+Voltage limits dheeli: FAIL
+Q limits dheeli   : SOLVED (cost 18353.0)
+Plain power flow  : converged | min V 0.976 pu | max line loading 4%
+
+======================================================================
+socp_relax  [OK]
+======================================================================
+Voltage limits (min/max): 0.94 1.0600000001
+
+case         AC cost   SOCP cost     gap %  rank-1 slack    cyc mism
+x1.0        8081.527    8075.125    0.0792      7.04e-09    3.86e-02
+x1.5       13366.845   13360.300    0.0490      1.15e-09    3.89e-02
+x1.9       17883.398   17860.749    0.1267      1.55e-10    3.95e-02
+
+Random scenarios (n=30): mean gap 0.0806% | max gap 0.0897% | min gap 0.0740%
+Max rank-1 slack: 5.58e-08
+Max cycle angle mismatch: 3.91e-02 rad
+Agar min gap -0.01% se zyada negative hai, toh limits/cost mismatch hai (relaxation lower bound hona chahiye).
+
+======================================================================
+train_auglag  [OK]
+======================================================================
+[Sanity] Ground truth max P residual: 0.00032 MW | max Q residual: 0.00077 MVAr
+         (agar ye 0.1 se bada hai toh Ybus/mapping me galti hai, aage mat badho)
+
+
+=== train size 200 (3 seeds, mean ± std) ===
+NN            MAE 0.282±0.022 | maxviol 3.84 | P-resid 0.284±0.021
+penalty 0.1   MAE 0.289±0.014 | maxviol 2.62 | P-resid 0.232±0.005
+penalty 1     MAE 0.319±0.016 | maxviol 2.80 | P-resid 0.218±0.008
+   [AL rho=0.1] train P-resid 0.123
+   [AL rho=0.1] train P-resid 0.124
+   [AL rho=0.1] train P-resid 0.207
+AL rho=0.1    MAE 0.352±0.076 | maxviol 2.21 | P-resid 0.266±0.023
+   [AL rho=1] train P-resid 0.107
+   [AL rho=1] train P-resid 0.115
+   [AL rho=1] train P-resid 0.116
+AL rho=1      MAE 0.333±0.034 | maxviol 3.36 | P-resid 0.228±0.007
+
+=== train size 2400 (3 seeds, mean ± std) ===
+NN            MAE 0.156±0.004 | maxviol 2.07 | P-resid 0.176±0.005
+penalty 0.1   MAE 0.176±0.011 | maxviol 1.04 | P-resid 0.115±0.003
+penalty 1     MAE 0.246±0.017 | maxviol 1.01 | P-resid 0.110±0.007
+   [AL rho=0.1] train P-resid 0.144
+   [AL rho=0.1] train P-resid 0.166
+   [AL rho=0.1] train P-resid 0.129
+AL rho=0.1    MAE 0.200±0.005 | maxviol 0.93 | P-resid 0.155±0.014
+   [AL rho=1] train P-resid 0.139
+   [AL rho=1] train P-resid 0.147
+   [AL rho=1] train P-resid 0.139
+AL rho=1      MAE 0.315±0.008 | maxviol 1.16 | P-resid 0.148±0.004
+Saved results/auglag.png
+
+======================================================================
+timing  [OK]
+======================================================================
+AC-OPF (pandapower): 50/50 solved
+DC-OPF (pandapower): 50/50 solved
+
+--- Time per scenario (CPU, single machine) ---
+AC-OPF solver         :   427.63 ms  (±184.34)
+DC-OPF solver         :    59.35 ms  (±6.98)
+NN inference (batch 1):    0.087 ms
+NN inference (batched):   0.0007 ms per scenario
+
+Speedup vs AC-OPF: 4888x (batch 1), 634684x (batched)
+
+NN training time      : 2.3 s
+Data generation (3000 AC-OPF solves, estimated): 1283 s
+Break-even: ~3,006 scenarios (iske baad NN total me sasta padta hai)
