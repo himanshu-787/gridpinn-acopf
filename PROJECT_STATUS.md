@@ -3,8 +3,10 @@
 **Current Date:** November 23, 2026  
 **Current Phase:** Phase 25: Final Release (v1.0.0 Production Ready)  
 **Repository:** [https://github.com/himanshu-787/gridpinn-acopf](https://github.com/himanshu-787/gridpinn-acopf)  
-**Active Branch:** `develop` (Merged to `main` for release `v1.0.0`)  
-**Deployment:** Frontend ready on Vercel; Backend ready via Dockerfile on Render/Railway.
+**Active Branch:** `main` (Merged from `develop` for release `v1.0.0`)  
+**Live Production URL:** [https://gridpinn-acopf.vercel.app](https://gridpinn-acopf.vercel.app)  
+**Deployment Platform:** Vercel (Edge CDN, React + TypeScript Vite SPA)  
+**Backend Container:** Docker (`docker/backend.Dockerfile`) ready for Render / Railway / AWS ECS.
 
 ---
 

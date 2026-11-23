@@ -7,8 +7,11 @@
 [![FastAPI](https://img.shields.io/badge/Backend-FastAPI-teal.svg)](https://fastapi.tiangolo.com)
 [![React](https://img.shields.io/badge/Frontend-React%20%2B%20TypeScript-blue.svg)](https://react.dev)
 [![PyTorch](https://img.shields.io/badge/ML-PyTorch-red.svg)](https://pytorch.org)
+[![Vercel Deployment](https://img.shields.io/badge/Vercel-Live%20Production-black?logo=vercel)](https://gridpinn-acopf.vercel.app)
 
 GridPINN is a production-grade machine learning platform designed to accelerate power grid dispatch decisions while respecting alternating current (AC) physical laws and equipment safety limits.
+
+**Live Production Dashboard:** [https://gridpinn-acopf.vercel.app](https://gridpinn-acopf.vercel.app)
 
 ---
 
