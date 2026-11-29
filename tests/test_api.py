@@ -42,6 +42,8 @@ def test_compare_endpoint_solvers():
 
 
 def test_runs_history_endpoint():
+    # Ensure at least one prediction run exists in database
+    client.post("/api/v1/predict", json={"scaling_factor": 1.0})
     response = client.get("/api/v1/runs?limit=5")
     assert response.status_code == 200
     data = response.json()

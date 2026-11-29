@@ -13,6 +13,7 @@ __pycache__/
 *.pt
 *.pth
 *.onnx
+!ml/artifacts/*.pt
 
 # Data & outputs
 data/

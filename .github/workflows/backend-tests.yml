@@ -36,4 +36,4 @@ jobs:
         env:
           PYTHONPATH: .
         run: |
-          python -m pytest tests/ -v --durations=10
+          python -m pytest tests/ -v
