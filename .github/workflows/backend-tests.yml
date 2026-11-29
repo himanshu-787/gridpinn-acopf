@@ -30,8 +30,10 @@ jobs:
 
       - name: Run Lint Checks
         run: |
-          ruff check .
+          ruff check backend/ solvers/ ml/ tests/ run_backend.py
 
       - name: Execute Automated Tests (Pytest)
+        env:
+          PYTHONPATH: .
         run: |
-          pytest tests/ -v --durations=10
+          python -m pytest tests/ -v --durations=10

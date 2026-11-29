@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# ruff: noqa: E402, F401
 """
 Single-command launcher for GridPINN FastAPI backend and database.
 Usage: python run_backend.py

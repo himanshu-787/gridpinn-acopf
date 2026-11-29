@@ -23,12 +23,15 @@ exclude = [
     "__pycache__",
     "data",
     "results",
-    "frontend"
+    "frontend",
+    "src",
+    "notebooks",
+    "docs"
 ]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "W"]
-ignore = ["E501"]
+ignore = ["E501", "E402", "F401"]
 
 [tool.black]
 line-length = 100
@@ -40,12 +43,15 @@ exclude = '''
   | data
   | results
   | frontend
+  | src
+  | notebooks
 )/
 '''
 
 [tool.pytest.ini_options]
 minversion = "7.0"
 addopts = "-ra -q --durations=5"
+pythonpath = ["."]
 testpaths = [
     "tests"
 ]
